@@ -99,21 +99,21 @@ function createStarterCenterSlots(): CenterSlot[] {
   return Array.from({ length: 20 }, (_, position) =>
     position === 0
       ? {
-          kind: 'center' as const,
-          id: 20,
-          position: 0,
-          name: 'Główny budynek',
-          buildingType: 'main_building' as const,
-          level: 1,
-        }
+        kind: 'center' as const,
+        id: 20,
+        position: 0,
+        name: 'Główny budynek',
+        buildingType: 'main_building' as const,
+        level: 1,
+      }
       : {
-          kind: 'center' as const,
-          id: 20 + position,
-          position,
-          name: 'Wolny slot',
-          buildingType: 'empty' as const,
-          level: 0,
-        },
+        kind: 'center' as const,
+        id: 20 + position,
+        position,
+        name: 'Wolny slot',
+        buildingType: 'empty' as const,
+        level: 0,
+      },
   );
 }
 

@@ -1,0 +1,114 @@
+.village-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.village-list__item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 9px 11px;
+  border-radius: 5px;
+  background: var(--hud-surface);
+  border: 1px solid rgba(92, 225, 255, 0.25);
+  color: var(--hud-text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.village-list__item:hover,
+.village-list__item:focus-visible {
+  outline: none;
+  background: var(--hud-surface-hover);
+  border-color: rgba(125, 232, 255, 0.62);
+}
+
+.village-list__item--active {
+  background: var(--hud-surface-active);
+  border-color: var(--hud-cyan-border-strong);
+  box-shadow: var(--hud-cyan-glow), inset 0 0 14px rgba(92, 225, 255, 0.14);
+}
+
+.village-list__item--alert:not(.village-list__item--active) {
+  border-color: var(--hud-danger-border);
+}
+
+.village-list__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  width: 100%;
+}
+
+.village-list__dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--hud-text-muted);
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.village-list__dot--active {
+  border-color: var(--hud-cyan-bright);
+  background: var(--hud-cyan);
+  box-shadow: 0 0 8px rgba(92, 225, 255, 0.75);
+}
+
+.village-list__name {
+  color: var(--hud-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.village-list__sep {
+  color: var(--hud-cyan);
+  opacity: 0.7;
+}
+
+.village-list__coords {
+  color: var(--hud-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.village-list__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding-left: 16px;
+  font-size: 11px;
+  color: var(--hud-text-secondary);
+  font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+}
+
+.village-list__alert-tag {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--hud-danger-bg);
+  border: 1px solid var(--hud-danger-border);
+  color: var(--hud-danger-text);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
