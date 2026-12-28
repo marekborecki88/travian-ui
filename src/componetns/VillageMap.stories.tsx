@@ -90,11 +90,13 @@ function createDefaultCenterSlots(): CenterSlot[] {
     { kind: 'center', id: 35, position: 15, name: 'Wolny slot', buildingType: 'empty', level: 0 },
     { kind: 'center', id: 36, position: 16, name: 'Dwór bohatera', buildingType: 'hero_mansion', level: 10 },
     { kind: 'center', id: 37, position: 17, name: 'Wolny slot', buildingType: 'empty', level: 0 },
+    { kind: 'center', id: 38, position: 18, name: 'Warsztat', buildingType: 'workshop', level: 3 },
+    { kind: 'center', id: 39, position: 19, name: 'Wolny slot', buildingType: 'empty', level: 0 },
   ];
 }
 
 function createStarterCenterSlots(): CenterSlot[] {
-  return Array.from({ length: 18 }, (_, position) =>
+  return Array.from({ length: 20 }, (_, position) =>
     position === 0
       ? {
           kind: 'center' as const,
@@ -152,6 +154,8 @@ const meta = preview.meta({
 export const Default = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     await expect(canvas.getByRole('heading', { name: 'Osada: Stolica' })).toBeVisible();
+    await expect(canvas.getByText('18 pól surowcowych · 20 slotów w centrum')).toBeVisible();
+    await expect(canvas.getAllByRole('button')).toHaveLength(40);
 
     const resourceSlot = canvas.getByRole('button', { name: 'Las #1 (Poziom 7)' });
     await userEvent.click(resourceSlot);

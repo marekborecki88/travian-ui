@@ -45,11 +45,11 @@ export interface ResourceSlot {
   level: number;
 }
 
-/** Generyczny slot budynku w centrum osady (18 pozycji: 0 = środek, 1..5 = pierścień wewnętrzny, 6..17 = pierścień zewnętrzny) */
+/** Generyczny slot budynku w centrum osady (20 pozycji: 0 = środek, 1..5 = pierścień wewnętrzny, 6..19 = pierścień zewnętrzny przy murach — 14 slotów) */
 export interface CenterSlot {
   kind: 'center';
   id: number;
-  /** Pozycja w centrum 0..17 */
+  /** Pozycja w centrum 0..19 */
   position: number;
   name: string;
   buildingType: CenterBuildingType;
@@ -78,7 +78,7 @@ export interface VillageMapProps {
   villageName: string;
   /** 18 generycznych slotów pól surowcowych (dowolny z 4 typów: wood, clay, iron, crop) */
   resourceSlots: ResourceSlot[];
-  /** 18 generycznych slotów w centrum osady (dowolne budynki z centrum) */
+  /** 20 generycznych slotów w centrum osady (1 centralny + 5 wewnętrznych + 14 przy murach) */
   centerSlots: CenterSlot[];
   /** Wyjątek: mury mogą istnieć wyłącznie w jednym miejscu — na pierścieniu wokół centrum */
   wallSlot: WallSlot;
@@ -119,18 +119,28 @@ const R_WALL_TICKS = 283;
 const R_WALL_MAIN = 272;
 const R_WALL_INNER = 260;
 
-// Centrum osady: 12 slotów na pierścieniu zewnętrznym + 5 wewnętrznych + 1 centralny + 1 łuk punktu zbiórki
-const R_CENTER_OUTER = 205;
+// Centrum osady: 14 slotów na pierścieniu zewnętrznym + 5 wewnętrznych + 1 centralny + 1 łuk punktu zbiórki
+const CENTER_OUTER_COUNT = 14;
+const CENTER_OUTER_STEP_DEG = 360 / CENTER_OUTER_COUNT;
+const R_CENTER_OUTER = 208;
 const R_CENTER_INNER = 118;
 const R_MAIN_HEX = 56;
-const R_CTR_HEX = 34;
+const R_CTR_HEX = 32;
 
 const INNER_RING_ANGLES = [-90, -30, 90, 150, 210]; // +30° zarezerwowane wyłącznie dla punktu zbiórki
 const RALLY_ANGLE_DEG = 30;
 const RALLY_ARC_HALF_SPAN_DEG = 24;
 const RALLY_R_IN = 103;
 const RALLY_R_OUT = 133;
-const SPOKE_ANGLES = [-90, -30, 30, 90, 150, 210];
+// Symetryczne połączenia 6 wewnętrznych kierunków z najbliższymi slotami pierścienia 14-elementowego
+const INNER_TO_OUTER_SPOKES: Array<{ innerAngle: number; outerIndex: number; isRally?: boolean }> = [
+  { innerAngle: -90, outerIndex: 0 },
+  { innerAngle: -30, outerIndex: 2 },
+  { innerAngle: RALLY_ANGLE_DEG, outerIndex: 5, isRally: true },
+  { innerAngle: 90, outerIndex: 7 },
+  { innerAngle: 150, outerIndex: 9 },
+  { innerAngle: 210, outerIndex: 12 },
+];
 
 function degToRad(deg: number): number {
   return (deg * Math.PI) / 180;
@@ -188,7 +198,7 @@ function getCenterSlotGeometry(position: number): { x: number; y: number; radius
     return { x: pos.x, y: pos.y, radius: R_CTR_HEX, isMain: false };
   }
   const outerIndex = position - 6;
-  const angle = -90 + outerIndex * 30;
+  const angle = -90 + outerIndex * CENTER_OUTER_STEP_DEG;
   const pos = polarToCartesian(R_CENTER_OUTER, angle);
   return { x: pos.x, y: pos.y, radius: R_CTR_HEX, isMain: false };
 }
@@ -240,8 +250,8 @@ export const VillageMap: React.FC<VillageMapProps> = ({
 
   const activeSlot = hoveredSlot ?? selectedSlot;
 
-  const outerCenterPositions = Array.from({ length: 12 }, (_, i) =>
-    polarToCartesian(R_CENTER_OUTER, -90 + i * 30),
+  const outerCenterPositions = Array.from({ length: CENTER_OUTER_COUNT }, (_, i) =>
+    polarToCartesian(R_CENTER_OUTER, -90 + i * CENTER_OUTER_STEP_DEG),
   );
 
   const rallyArcPath = describeArcRingSegment(
@@ -314,7 +324,7 @@ export const VillageMap: React.FC<VillageMapProps> = ({
             );
           })}
 
-          {/* Połączenia zewnętrznego pierścienia 12 slotów w centrum */}
+          {/* Połączenia zewnętrznego pierścienia 14 slotów przy murach */}
           {outerCenterPositions.map((pos, i) => {
             const next = outerCenterPositions[(i + 1) % outerCenterPositions.length];
             return (
@@ -329,19 +339,37 @@ export const VillageMap: React.FC<VillageMapProps> = ({
             );
           })}
 
-          {/* 6 promieni łączących heksagon centralny z pierścieniem wewnętrznym i zewnętrznym */}
-          {SPOKE_ANGLES.map((angle) => {
-            const start = polarToCartesian(R_MAIN_HEX, angle);
-            const end = polarToCartesian(R_CENTER_OUTER - R_CTR_HEX, angle);
+          {/* 6 promieni łączących heksagon centralny z pierścieniem wewnętrznym i pierścieniem przy murach */}
+          {INNER_TO_OUTER_SPOKES.map(({ innerAngle, outerIndex, isRally }) => {
+            const outerAngle = -90 + outerIndex * CENTER_OUTER_STEP_DEG;
+            const centerStart = polarToCartesian(R_MAIN_HEX, innerAngle);
+            const innerEnd = polarToCartesian(
+              isRally ? RALLY_R_IN : R_CENTER_INNER - R_CTR_HEX,
+              innerAngle,
+            );
+            const outerStart = polarToCartesian(
+              isRally ? RALLY_R_OUT : R_CENTER_INNER + R_CTR_HEX,
+              innerAngle,
+            );
+            const outerEnd = polarToCartesian(R_CENTER_OUTER - R_CTR_HEX, outerAngle);
+
             return (
-              <line
-                key={`spoke-${angle}`}
-                className="village-map__connector"
-                x1={start.x}
-                y1={start.y}
-                x2={end.x}
-                y2={end.y}
-              />
+              <React.Fragment key={`spoke-${innerAngle}`}>
+                <line
+                  className="village-map__connector"
+                  x1={centerStart.x}
+                  y1={centerStart.y}
+                  x2={innerEnd.x}
+                  y2={innerEnd.y}
+                />
+                <line
+                  className="village-map__connector"
+                  x1={outerStart.x}
+                  y1={outerStart.y}
+                  x2={outerEnd.x}
+                  y2={outerEnd.y}
+                />
+              </React.Fragment>
             );
           })}
         </g>
@@ -499,7 +527,7 @@ export const VillageMap: React.FC<VillageMapProps> = ({
           )}
         </g>
 
-        {/* Generyczne sloty budynków w centrum osady (18 pozycji) */}
+        {/* Generyczne sloty budynków w centrum osady (20 pozycji: 1 + 5 + 14) */}
         {centerSlots.map((slot) => {
           const { x, y, radius, isMain } = getCenterSlotGeometry(slot.position);
           const isEmpty = slot.buildingType === 'empty';
