@@ -1,0 +1,231 @@
+.village-map {
+  --vm-bg: #07121c;
+  --vm-bg-radial: #0c1f30;
+  --vm-cyan: #5ce1ff;
+  --vm-cyan-soft: rgba(92, 225, 255, 0.35);
+  --vm-cyan-dim: rgba(92, 225, 255, 0.16);
+  --vm-cyan-glow: rgba(56, 208, 255, 0.55);
+  --vm-fill-empty: rgba(7, 18, 28, 0.88);
+  --vm-fill-built: rgba(56, 189, 248, 0.16);
+  --vm-fill-main: rgba(56, 189, 248, 0.2);
+  --vm-fill-hover: rgba(92, 225, 255, 0.28);
+  --vm-text: #e0f7ff;
+  --vm-text-muted: #7cb7c9;
+
+  width: 100%;
+  max-width: 720px;
+  padding: 20px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 48%, var(--vm-bg-radial) 0%, var(--vm-bg) 68%);
+  border: 1px solid rgba(92, 225, 255, 0.2);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    inset 0 0 60px rgba(92, 225, 255, 0.05);
+  color: var(--vm-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  box-sizing: border-box;
+}
+
+.village-map__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.village-map__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vm-text);
+}
+
+.village-map__subtitle {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--vm-text-muted);
+}
+
+.village-map__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.village-map__connector {
+  stroke: var(--vm-cyan);
+  stroke-width: 1.5;
+  stroke-opacity: 0.45;
+  pointer-events: none;
+}
+
+.village-map__ring-line {
+  fill: none;
+  stroke: var(--vm-cyan);
+  pointer-events: none;
+}
+
+.village-map__slot {
+  cursor: pointer;
+  outline: none;
+  transition: filter 160ms ease;
+}
+
+.village-map__hex {
+  stroke: var(--vm-cyan);
+  stroke-width: 2;
+  transition:
+    fill 160ms ease,
+    stroke 160ms ease,
+    stroke-width 160ms ease;
+}
+
+.village-map__hex--resource {
+  fill: #07121c;
+  stroke-width: 2.2;
+}
+
+.village-map__hex--empty {
+  fill: var(--vm-fill-empty);
+  stroke-opacity: 0.72;
+}
+
+.village-map__hex--built {
+  fill: var(--vm-fill-built);
+  stroke-opacity: 0.95;
+}
+
+.village-map__hex--main {
+  fill: var(--vm-fill-main);
+  stroke-width: 2.4;
+}
+
+.village-map__resource-icon {
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+
+.village-map__level-pill {
+  fill: rgba(5, 14, 22, 0.92);
+  stroke: var(--vm-cyan);
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+
+.village-map__level-text {
+  fill: var(--vm-text);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.village-map__level-text--center {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.village-map__level-text--slot {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.village-map__level-text--muted {
+  fill: var(--vm-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.village-map__rally-arc {
+  fill: rgba(92, 225, 255, 0.28);
+  stroke: var(--vm-cyan);
+  stroke-width: 2.6;
+  transition:
+    fill 160ms ease,
+    stroke 160ms ease;
+}
+
+.village-map__wall-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 36;
+  cursor: pointer;
+}
+
+.village-map__wall-visual {
+  transition:
+    stroke-opacity 160ms ease,
+    stroke-width 160ms ease;
+  pointer-events: none;
+}
+
+.village-map__slot:hover,
+.village-map__slot:focus-visible,
+.village-map__slot--selected {
+  filter: url(#vm-glow-strong);
+}
+
+.village-map__slot:hover .village-map__hex,
+.village-map__slot:focus-visible .village-map__hex,
+.village-map__slot--selected .village-map__hex {
+  fill: var(--vm-fill-hover);
+  stroke: #b5f2ff;
+  stroke-width: 2.8;
+  stroke-opacity: 1;
+}
+
+.village-map__slot:hover .village-map__hex--resource,
+.village-map__slot:focus-visible .village-map__hex--resource,
+.village-map__slot--selected .village-map__hex--resource {
+  fill: rgba(24, 72, 98, 0.55);
+}
+
+.village-map__slot:hover .village-map__rally-arc,
+.village-map__slot:focus-visible .village-map__rally-arc,
+.village-map__slot--selected .village-map__rally-arc {
+  fill: rgba(92, 225, 255, 0.45);
+  stroke: #b5f2ff;
+}
+
+.village-map__slot:hover .village-map__wall-visual,
+.village-map__slot:focus-visible .village-map__wall-visual,
+.village-map__slot--selected .village-map__wall-visual {
+  stroke: #b5f2ff;
+  stroke-opacity: 1;
+}
+
+.village-map__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 28px;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(92, 225, 255, 0.06);
+  border: 1px solid rgba(92, 225, 255, 0.16);
+  font-size: 13px;
+}
+
+.village-map__status-name {
+  color: var(--vm-text);
+  font-weight: 500;
+}
+
+.village-map__status-meta {
+  color: var(--vm-text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.village-map__status-placeholder {
+  color: var(--vm-text-muted);
+  font-size: 12px;
+}
