@@ -94,11 +94,18 @@ const DEFAULT_ARGS: GameLayoutProps = {
     onSettingsClick: fn(),
     onProfileClick: fn(),
   },
-  villageList: {
-    villages: VILLAGES,
-    activeVillageId: 'v1',
-    maxVillages: 4,
-    onSelectVillage: fn(),
+  heroStatus: {
+    level: 18,
+    xpCurrent: 24800,
+    xpMax: 28000,
+    healthPercent: 84,
+    regenPerDay: 15,
+    locationLabel: 'W osadzie: [01] NOVA TERRA',
+    statusLabel: 'Gotowy do akcji',
+    productionLabel: 'Wszystkie surowce',
+    productionPerHour: 720,
+    onCycleProduction: fn(),
+    onOpenProfile: fn(),
   },
   unitMovements: {
     movements: [
@@ -181,7 +188,7 @@ const meta = preview.meta({
 });
 
 function InteractiveGameLayout(args: GameLayoutProps) {
-  const [activeVillageId, setActiveVillageId] = useState(args.villageList.activeVillageId ?? 'v1');
+  const [activeVillageId, setActiveVillageId] = useState(args.topBar.activeVillageId ?? 'v1');
   const [selectedSlotId, setSelectedSlotId] = useState<number | undefined>(
     args.villageMap.selectedSlotId,
   );
@@ -198,13 +205,9 @@ function InteractiveGameLayout(args: GameLayoutProps) {
           args.topBar.onSelectVillage?.(id);
         },
       }}
-      villageList={{
-        ...args.villageList,
-        activeVillageId,
-        onSelectVillage: (village) => {
-          setActiveVillageId(village.id);
-          args.villageList.onSelectVillage?.(village);
-        },
+      heroStatus={{
+        ...args.heroStatus,
+        locationLabel: `W osadzie: ${activeVillage.label}`,
       }}
       villageMap={{
         ...args.villageMap,
@@ -223,11 +226,13 @@ export const Default = meta.story({
   render: (args) => <InteractiveGameLayout {...args} />,
   play: async ({ args, canvas, userEvent }) => {
     await expect(canvas.getByRole('heading', { name: 'Widok strukturalny osady' })).toBeVisible();
+    await expect(canvas.getByRole('heading', { name: 'Dane bohatera' })).toBeVisible();
     await expect(canvas.getByRole('heading', { name: 'Osada: NOVA TERRA' })).toBeVisible();
     await expect(canvas.getByRole('alert')).toHaveTextContent('Atak / ruchy wojsk');
 
-    await userEvent.click(canvas.getByRole('button', { name: /\[02\] HELIOS PRIME/ }));
-    await expect(args.villageList.onSelectVillage).toHaveBeenCalled();
+    await userEvent.click(canvas.getByRole('button', { name: /Aktywna osada: \[01\] NOVA TERRA/ }));
+    await userEvent.click(canvas.getByRole('option', { name: /\[02\] HELIOS PRIME/ }));
+    await expect(args.topBar.onSelectVillage).toHaveBeenCalledWith('v2');
     await expect(canvas.getByRole('heading', { name: 'Osada: HELIOS PRIME' })).toBeVisible();
 
     await userEvent.click(canvas.getByRole('button', { name: 'Mapa galaktyki' }));

@@ -1,0 +1,200 @@
+.hero-status__profile-link {
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--hud-cyan-border);
+  background: rgba(14, 48, 72, 0.5);
+  color: var(--hud-cyan-bright);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease;
+}
+
+.hero-status__profile-link:hover,
+.hero-status__profile-link:focus-visible {
+  outline: none;
+  background: var(--hud-surface-hover);
+  border-color: var(--hud-cyan-border-strong);
+}
+
+.hero-status__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.hero-status__level {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--hud-text);
+  line-height: 1.1;
+}
+
+.hero-status__rank-icon {
+  display: flex;
+  align-items: center;
+  color: var(--hud-cyan);
+  filter: drop-shadow(0 0 6px rgba(92, 225, 255, 0.45));
+}
+
+.hero-status__metric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.hero-status__metric-label {
+  font-size: 12px;
+  color: var(--hud-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-status__metric-label strong {
+  color: var(--hud-text);
+  font-weight: 700;
+}
+
+.hero-status__health--critical {
+  color: var(--hud-danger-text) !important;
+}
+
+.hero-status__sep {
+  margin: 0 5px;
+  color: var(--hud-cyan);
+  opacity: 0.7;
+}
+
+.hero-status__bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-status__bar {
+  flex: 1 1 auto;
+  height: 9px;
+  border-radius: 3px;
+  background: rgba(11, 34, 52, 0.92);
+  border: 1px solid rgba(92, 225, 255, 0.35);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.hero-status__bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.78) 0%, #83edff 100%);
+  box-shadow: 0 0 8px rgba(92, 225, 255, 0.6);
+  transition: width 240ms ease;
+}
+
+.hero-status__bar--danger {
+  border-color: var(--hud-danger-border);
+}
+
+.hero-status__bar--danger .hero-status__bar-fill {
+  background: linear-gradient(90deg, #b83232 0%, #ff7c7c 100%);
+  box-shadow: 0 0 8px rgba(255, 112, 112, 0.55);
+}
+
+.hero-status__bar-pct {
+  flex-shrink: 0;
+  min-width: 32px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--hud-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-status__pulse {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  color: var(--hud-cyan);
+  filter: drop-shadow(0 0 4px rgba(92, 225, 255, 0.4));
+}
+
+.hero-status__pulse--danger {
+  color: var(--hud-danger-text);
+}
+
+.hero-status__divider {
+  height: 1px;
+  margin: 2px 0 10px;
+  background: rgba(92, 225, 255, 0.22);
+}
+
+.hero-status__location {
+  font-size: 12px;
+  color: var(--hud-text-secondary);
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.hero-status__state {
+  color: var(--hud-text);
+  font-weight: 600;
+}
+
+.hero-status__production {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hero-status__prod-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--hud-text-secondary);
+}
+
+.hero-status__prod-btn,
+.hero-status__prod-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--hud-cyan-border);
+  background: rgba(12, 40, 60, 0.72);
+  color: var(--hud-text);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-status__prod-btn {
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.hero-status__prod-btn svg {
+  color: var(--hud-cyan);
+  flex-shrink: 0;
+}
+
+.hero-status__prod-btn:hover,
+.hero-status__prod-btn:focus-visible {
+  outline: none;
+  background: var(--hud-surface-hover);
+  border-color: var(--hud-cyan-border-strong);
+  box-shadow: var(--hud-cyan-glow);
+}

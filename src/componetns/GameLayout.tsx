@@ -1,11 +1,11 @@
 import React from 'react';
 import { BuildQueue, type BuildQueueProps } from './BuildQueue';
 import { formatNumber, formatRate } from './format';
+import { HeroStatus, type HeroStatusProps } from './HeroStatus';
 import { GalaxyIcon } from './hudIcons';
 import { TopBar, type TopBarProps } from './TopBar';
 import { UnitList, type UnitListProps } from './UnitList';
 import { UnitMovements, type UnitMovementsProps } from './UnitMovements';
-import { VillageList, type VillageListProps } from './VillageList';
 import { VillageMap, type VillageMapProps } from './VillageMap';
 import './hud.css';
 import './GameLayout.css';
@@ -22,7 +22,7 @@ export interface GameFooterInfo {
 
 export interface GameLayoutProps {
   topBar: TopBarProps;
-  villageList: VillageListProps;
+  heroStatus: HeroStatusProps;
   unitMovements: UnitMovementsProps;
   unitList: UnitListProps;
   buildQueue: BuildQueueProps;
@@ -37,7 +37,7 @@ export interface GameLayoutProps {
 
 export const GameLayout: React.FC<GameLayoutProps> = ({
   topBar,
-  villageList,
+  heroStatus,
   unitMovements,
   unitList,
   buildQueue,
@@ -55,8 +55,8 @@ export const GameLayout: React.FC<GameLayoutProps> = ({
       </div>
 
       <div className="game-layout__body">
-        <aside className="game-layout__sidebar game-layout__sidebar--left" aria-label="Osady i ruchy wojsk">
-          <VillageList {...villageList} />
+        <aside className="game-layout__sidebar game-layout__sidebar--left" aria-label="Bohater i ruchy wojsk">
+          <HeroStatus {...heroStatus} />
           <UnitMovements {...unitMovements} />
         </aside>
 

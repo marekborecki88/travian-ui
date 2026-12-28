@@ -223,3 +223,30 @@ export const AcademyIcon: React.FC<IconProps> = ({ size = 20, className }) => (
     <path d="M4 19.5H20M5 17.5H19" />
   </svg>
 );
+
+export const RankBadgeIcon: React.FC<IconProps> = ({ size = 26, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path
+      d="M12 3.5L13.3 6.1L16.2 6.5L14.1 8.5L14.6 11.4L12 10L9.4 11.4L9.9 8.5L7.8 6.5L10.7 6.1L12 3.5Z"
+      fill="currentColor"
+      fillOpacity="0.35"
+    />
+    <path d="M6.5 13.5L12 16.5L17.5 13.5" />
+    <path d="M6.5 17.5L12 20.5L17.5 17.5" />
+  </svg>
+);
+
+export const PulseIcon: React.FC<IconProps> = ({ size = 28, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M2 12H6.5L8.5 7.5L11.5 17L14.5 5.5L17 14L18.5 12H22" />
+  </svg>
+);
+
+export const RefreshIcon: React.FC<IconProps> = ({ size = 14, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M20 11A8 8 0 0 0 6.5 6.5L4 9" />
+    <path d="M4 4V9H9" />
+    <path d="M4 13A8 8 0 0 0 17.5 17.5L20 15" />
+    <path d="M20 20V15H15" />
+  </svg>
+);
