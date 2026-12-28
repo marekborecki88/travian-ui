@@ -250,3 +250,89 @@ export const RefreshIcon: React.FC<IconProps> = ({ size = 14, className }) => (
     <path d="M20 20V15H15" />
   </svg>
 );
+
+export const ArrowLeftIcon: React.FC<IconProps> = ({ size = 16, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M19 12H5" />
+    <path d="M11 6L5 12L11 18" />
+  </svg>
+);
+
+export const HelmetIcon: React.FC<IconProps> = ({ size = 22, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M5 13A7 7 0 0 1 19 13V17.5H15.5V14H8.5V17.5H5V13Z" fill="currentColor" fillOpacity="0.2" />
+    <path d="M12 6V12" />
+  </svg>
+);
+
+export const ArmorIcon: React.FC<IconProps> = ({ size = 22, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M8 5L12 7L16 5L19 7.5L17 11.5V19H7V11.5L5 7.5L8 5Z" fill="currentColor" fillOpacity="0.2" />
+    <path d="M12 7V19" strokeOpacity="0.6" />
+  </svg>
+);
+
+export const SwordIcon: React.FC<IconProps> = ({ size = 22, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M18.5 4.5L19.5 5.5L10.5 14.5L9.5 13.5L18.5 4.5Z" fill="currentColor" fillOpacity="0.25" />
+    <path d="M7.5 11.5L12.5 16.5" />
+    <path d="M5 19L8.5 15.5" />
+  </svg>
+);
+
+export const ShieldIcon: React.FC<IconProps> = ({ size = 22, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M12 4L5.5 6.8V12C5.5 16.2 8.2 19.3 12 20.5C15.8 19.3 18.5 16.2 18.5 12V6.8L12 4Z" fill="currentColor" fillOpacity="0.2" />
+    <path d="M12 7V17.5M8.5 11H15.5" strokeOpacity="0.65" />
+  </svg>
+);
+
+export const BootsIcon: React.FC<IconProps> = ({ size = 22, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M6.5 5.5H11V14L14.5 15.5V18.5H6.5V5.5Z" fill="currentColor" fillOpacity="0.2" />
+    <path d="M14 7.5H17.5V15L20 16.2V18.5H14" strokeOpacity="0.75" />
+  </svg>
+);
+
+export const MountIcon: React.FC<IconProps> = ({ size = 22, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M7 19V12.5L9 7.5L13 5L15 7.5L18 9.5L16 12.5L13.5 12L14 19" fill="currentColor" fillOpacity="0.2" />
+    <circle cx="12.5" cy="8.2" r="0.8" fill="currentColor" />
+  </svg>
+);
+
+export const PotionIcon: React.FC<IconProps> = ({ size = 18, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M10 4H14M11 4V7.5L7 13.5C6.4 14.5 7.1 16 8.3 16H15.7C16.9 16 17.6 14.5 17 13.5L13 7.5V4" fill="currentColor" fillOpacity="0.2" />
+    <path d="M8.5 19H15.5" strokeOpacity="0.5" />
+  </svg>
+);
+
+export const CageIcon: React.FC<IconProps> = ({ size = 18, className }) => (
+  <svg {...baseProps(size, className)}>
+    <rect x="5" y="5.5" width="14" height="13" rx="1.5" fill="currentColor" fillOpacity="0.16" />
+    <path d="M9.5 5.5V18.5M14.5 5.5V18.5M5 12H19" />
+  </svg>
+);
+
+export const ScrollIcon: React.FC<IconProps> = ({ size = 18, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M7 6.5C7 5.4 7.9 4.5 9 4.5H17.5C18.6 4.5 19.5 5.4 19.5 6.5V15.5C19.5 16.6 18.6 17.5 17.5 17.5H7V6.5Z" fill="currentColor" fillOpacity="0.18" />
+    <path d="M7 14.5H5.5C4.7 14.5 4 15.2 4 16V17.5C4 18.3 4.7 19 5.5 19H16.5" />
+    <path d="M10.5 9H16M10.5 12.5H14.5" />
+  </svg>
+);
+
+export const BookIcon: React.FC<IconProps> = ({ size = 18, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M5.5 5.5H16.5C17.6 5.5 18.5 6.4 18.5 7.5V18.5H7.5C6.4 18.5 5.5 17.6 5.5 16.5V5.5Z" fill="currentColor" fillOpacity="0.2" />
+    <path d="M5.5 15.5H18.5" />
+    <path d="M10 9.5H14.5" />
+  </svg>
+);
+
+export const WrenchIcon: React.FC<IconProps> = ({ size = 18, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M14.7 6.3A4 4 0 0 0 9.3 11.7L4.8 16.2A1.5 1.5 0 0 0 6.9 18.3L11.4 13.8A4 4 0 0 0 16.8 8.4L14.5 10.7L12.4 8.6L14.7 6.3Z" fill="currentColor" fillOpacity="0.2" />
+  </svg>
+);

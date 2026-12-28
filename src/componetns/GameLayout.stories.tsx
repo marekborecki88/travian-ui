@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { expect, fn } from 'storybook/test';
 import preview from '../../.storybook/preview';
 import { GameLayout, type GameLayoutProps } from './GameLayout';
+import type { HeroAdventureItem } from './HeroAdventures';
+import type { HeroAttributeItem } from './HeroAttributes';
+import type { HeroBackpackItem, HeroEquipmentSlot } from './HeroEquipment';
+import { HeroView } from './HeroView';
 import type { CenterSlot, ResourceSlot, ResourceType } from './VillageMap';
 
 const RESOURCE_NAMES: Record<ResourceType, string> = {
@@ -187,28 +191,94 @@ const meta = preview.meta({
   args: DEFAULT_ARGS,
 });
 
+const HERO_ATTRIBUTES: HeroAttributeItem[] = [
+  { id: 'strength', label: 'Siła walki', points: 7, displayValue: '28', bonusText: '14 200 pkt' },
+  { id: 'offense', label: 'Bonus do ataku', points: 6, displayValue: '12%', bonusText: '+12.0% dla armii' },
+  { id: 'defense', label: 'Bonus do obrony', points: 5, displayValue: '10%', bonusText: '+10.0% dla armii' },
+  { id: 'resources', label: 'Produkcja surowców', points: 8, displayValue: '20', bonusText: '+720/h (wszystkie)' },
+];
+
+const HERO_EQUIPMENT: HeroEquipmentSlot[] = [
+  { id: 'eq-armor', slotType: 'armor', slotLabel: 'Zbroja', itemName: 'Lekki Pancerz Kolczy Poz. 3', bonusText: '+12% regeneracja' },
+  { id: 'eq-weapon', slotType: 'weapon', slotLabel: 'Broń (Prawa ręka)', itemName: 'Krótki Miecz Legionisty Poz. 2', bonusText: '+500 siła, +4% siła legionisty' },
+  { id: 'eq-boots', slotType: 'boots', slotLabel: 'Buty', itemName: 'Buty Szybkiego Marszu Poz. 2', bonusText: '+15% prędkość armii' },
+  { id: 'eq-helmet', slotType: 'helmet', slotLabel: 'Hełm', itemName: 'Hełm Świadomości Poz. 2', bonusText: '+15% PD z wyzwań' },
+  { id: 'eq-shield', slotType: 'shield', slotLabel: 'Tarcza / Lewa ręka', itemName: 'Tarcza Operacyjna Poz. 2', bonusText: '+250 obrona' },
+  { id: 'eq-mount', slotType: 'mount', slotLabel: 'Wierzchowiec', itemName: 'Koń Wyścigowy Poz. 2', bonusText: '+100% prędkość bohatera' },
+];
+
+const HERO_BACKPACK: HeroBackpackItem[] = [
+  { id: 'bp-1', name: 'Maści lecznicze', quantity: 32, shortEffect: 'Regeneracja +1% HP', description: 'Przywraca 1% zdrowia bohatera na sztukę. Użycie natychmiastowe.', iconType: 'potion', usable: true },
+  { id: 'bp-2', name: 'Klatki chwytne', quantity: 14, shortEffect: 'Pojmanie dzikich bestii', description: 'Pozwala pojmać zwierzęta w oazach do obrony osady.', iconType: 'cage' },
+  { id: 'bp-3', name: 'Zwoje wiedzy', quantity: 5, shortEffect: '+160 PD bohatera', description: 'Natychmiast dodaje 160 punktów doświadczenia za sztukę.', iconType: 'scroll', usable: true },
+  { id: 'bp-4', name: 'Księga mądrości', quantity: 1, shortEffect: 'Reset punktów atrybutów', description: 'Pozwala na ponowne rozdzielenie wszystkich punktów atrybutów.', iconType: 'book', usable: true },
+  { id: 'bp-5', name: 'Zasoby drewna', quantity: 12, shortEffect: '+3 000 Drewno', description: 'Pakiet awaryjny drewna dostarczany do magazynu.', iconType: 'wood', usable: true },
+  { id: 'bp-6', name: 'Zasoby zboża', quantity: 8, shortEffect: '+5 000 Zboże', description: 'Pakiet awaryjny zboża dostarczany do spichlerza.', iconType: 'crop', usable: true },
+  { id: 'bp-7', name: 'Ulepszenie broni', quantity: 1, shortEffect: 'Dla piechoty', description: 'Wzmacnia parametry bojowe piechoty w osadzie.', iconType: 'upgrade' },
+  { id: 'bp-8' },
+];
+
+const HERO_ADVENTURES: HeroAdventureItem[] = [
+  { id: 'adv-1', title: 'Sektor Zwiadowczy', coords: '44 | -18', distance: '2.1 j.', difficulty: 'normal', marchTime: '00:18:40', riskLabel: 'Niskie ryzyko (-4-8% HP)' },
+  { id: 'adv-2', title: 'Porzucony Posterunek', coords: '41 | -20', distance: '3.5 j.', difficulty: 'hard', marchTime: '00:34:15', riskLabel: 'Średnie ryzyko (-15-22% HP)' },
+  { id: 'adv-3', title: 'Krypta Pradawnych', coords: '46 | -14', distance: '4.8 j.', difficulty: 'normal', marchTime: '00:46:50', riskLabel: 'Niskie ryzyko (-6-10% HP)' },
+];
+
 function InteractiveGameLayout(args: GameLayoutProps) {
+  const [activeView, setActiveView] = useState<'village' | 'hero'>('village');
   const [activeVillageId, setActiveVillageId] = useState(args.topBar.activeVillageId ?? 'v1');
   const [selectedSlotId, setSelectedSlotId] = useState<number | undefined>(
     args.villageMap.selectedSlotId,
   );
   const activeVillage = VILLAGES.find((v) => v.id === activeVillageId) ?? VILLAGES[0];
 
+  const syncedTopBar = {
+    ...args.topBar,
+    activeVillageId,
+    onSelectVillage: (id: string) => {
+      setActiveVillageId(id);
+      args.topBar.onSelectVillage?.(id);
+    },
+  };
+
+  const syncedHeroStatus = {
+    ...args.heroStatus,
+    locationLabel: `W osadzie: ${activeVillage.label}`,
+    onOpenProfile: () => {
+      setActiveView('hero');
+      args.heroStatus.onOpenProfile?.();
+    },
+  };
+
+  if (activeView === 'hero') {
+    return (
+      <HeroView
+        topBar={syncedTopBar}
+        heroStatus={syncedHeroStatus}
+        heroAttributes={{
+          attributes: HERO_ATTRIBUTES,
+          availablePoints: 4,
+          onAllocatePoint: fn(),
+        }}
+        heroEquipment={{
+          equipmentSlots: HERO_EQUIPMENT,
+          backpackSlots: HERO_BACKPACK,
+        }}
+        heroAdventures={{
+          adventures: HERO_ADVENTURES,
+          onSendHero: fn(),
+        }}
+        onBackToVillage={() => setActiveView('village')}
+        footer={args.footer}
+      />
+    );
+  }
+
   return (
     <GameLayout
       {...args}
-      topBar={{
-        ...args.topBar,
-        activeVillageId,
-        onSelectVillage: (id) => {
-          setActiveVillageId(id);
-          args.topBar.onSelectVillage?.(id);
-        },
-      }}
-      heroStatus={{
-        ...args.heroStatus,
-        locationLabel: `W osadzie: ${activeVillage.label}`,
-      }}
+      topBar={syncedTopBar}
+      heroStatus={syncedHeroStatus}
       villageMap={{
         ...args.villageMap,
         villageName: activeVillage.name,
@@ -234,6 +304,15 @@ export const Default = meta.story({
     await userEvent.click(canvas.getByRole('option', { name: /\[02\] HELIOS PRIME/ }));
     await expect(args.topBar.onSelectVillage).toHaveBeenCalledWith('v2');
     await expect(canvas.getByRole('heading', { name: 'Osada: HELIOS PRIME' })).toBeVisible();
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Profil' }));
+    await expect(args.heroStatus.onOpenProfile).toHaveBeenCalled();
+    await expect(
+      canvas.getByRole('heading', { name: 'Profil bohatera • Sektor taktyczny' }),
+    ).toBeVisible();
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Powrót do osady' }));
+    await expect(canvas.getByRole('heading', { name: 'Widok strukturalny osady' })).toBeVisible();
 
     await userEvent.click(canvas.getByRole('button', { name: 'Mapa galaktyki' }));
     await expect(args.onGalaxyMapClick).toHaveBeenCalled();
